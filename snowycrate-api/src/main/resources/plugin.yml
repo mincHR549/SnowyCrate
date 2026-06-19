@@ -1,0 +1,40 @@
+name: SnowyCrate
+version: '${version}'
+main: com.snowymc.snowycrate.SnowyCrate
+api-version: '1.13'
+author: SnowyMC
+website: https://snowymc.top
+description: Advanced crate & daily reward system — fully customizable with GUI editor.
+
+commands:
+  snowycrate:
+    description: Main command for SnowyCrate
+    aliases: [sc, crate]
+    usage: /<command> [crate|daily|reload|give|list]
+  crate:
+    description: Alias for snowycrate
+    aliases: [sc]
+    usage: /<command> ...
+  daily:
+    description: Claim daily reward
+    aliases: [签到]
+    usage: /<command>
+
+permissions:
+  snowycrate.admin:
+    description: Access to all admin commands
+    default: op
+    children:
+      snowycrate.crate.create: true
+      snowycrate.crate.edit: true
+      snowycrate.crate.delete: true
+      snowycrate.crate.give: true
+      snowycrate.reload: true
+  snowycrate.use:
+    description: Use crate keys and claim daily rewards
+    default: true
+
+softdepend:
+  - PlaceholderAPI
+  - Vault
+  - PlayerPoints
