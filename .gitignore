@@ -1,0 +1,11 @@
+.gradle/
+build/
+*.class
+*.jar
+!snowycrate-api/build/libs/*.jar
+.gradle/
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
